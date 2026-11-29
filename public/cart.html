@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Cart - NOVELTY</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar" id="navbar"></header>
+  <main class="container">
+    <p><a href="books.html">&larr; Continue shopping</a></p>
+    <h2>My Cart</h2>
+    <div id="message" class="message" style="display:none"></div>
+
+    <div id="cartEmpty" class="card" style="display:none">
+      <p>Your cart is empty.</p>
+      <a class="btn btn-link" href="books.html">Browse books</a>
+    </div>
+
+    <div id="cartBox" class="cart-layout" style="display:none">
+      <div id="cartItems" class="cart-items"></div>
+      <aside class="card cart-summary">
+        <h3>Order summary</h3>
+        <div class="sum-row"><span>Items</span><span id="sumCount">0</span></div>
+        <div class="sum-row sum-total"><span>Total</span><span id="sumTotal">₹0.00</span></div>
+        <a id="checkoutBtn" class="btn btn-block btn-link" href="checkout.html">Proceed to checkout</a>
+        <p id="checkoutNote" class="small muted"></p>
+        <button id="clearBtn" type="button" class="btn btn-block btn-grey" style="margin-left:0">Clear cart</button>
+      </aside>
+    </div>
+  </main>
+  <script src="js/common.js"></script>
+  <script src="js/cart.js"></script>
+</body>
+</html>

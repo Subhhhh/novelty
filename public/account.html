@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account - NOVELTY</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar" id="navbar"></header>
+  <main class="container narrow">
+    <h2>Account</h2>
+
+    <div class="card">
+      <h3>Your details</h3>
+      <form id="profileForm" novalidate>
+        <label for="name">Name</label>
+        <input type="text" id="name" maxlength="60" required>
+        <label for="email">Email (used to log in)</label>
+        <input type="email" id="email" disabled>
+        <label for="phone">Phone number</label>
+        <input type="tel" id="phone" maxlength="10" placeholder="10 digits" required>
+        <p id="profileMsg" class="inline-msg" role="status"></p>
+        <button type="submit" class="btn btn-block">Save changes</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h3>Change password</h3>
+      <form id="passwordForm" novalidate>
+        <label for="currentPassword">Current password</label>
+        <input type="password" id="currentPassword" autocomplete="current-password" required>
+        <label for="newPassword">New password</label>
+        <input type="password" id="newPassword" autocomplete="new-password" placeholder="At least 6 characters" required>
+        <label for="confirmPassword">Confirm new password</label>
+        <input type="password" id="confirmPassword" autocomplete="new-password" required>
+        <p id="passwordMsg" class="inline-msg" role="status"></p>
+        <button type="submit" class="btn btn-block">Change password</button>
+      </form>
+    </div>
+  </main>
+  <script src="js/common.js"></script>
+  <script src="js/account.js"></script>
+</body>
+</html>

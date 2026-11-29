@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Confirmed - NOVELTY</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar" id="navbar"></header>
+  <main class="container narrow-ish">
+    <div id="message" class="message" style="display:none"></div>
+    <div class="card" id="orderCard" style="display:none">
+      <p class="badge badge-ok" id="statusBadge">Order placed</p>
+      <h2 id="title">Thank you for your order!</h2>
+      <p class="muted" id="subtitle"></p>
+      <div class="slip-banner" id="slipBox" style="display:none">
+        <span class="label-sm">Your receipt number</span>
+        <strong id="slipNo"></strong>
+        <span>Show this number at the counter and pay <b id="slipAmount"></b>.</span>
+      </div>
+      <table class="mini-table">
+        <thead><tr><th>Book</th><th>Qty</th><th>Price</th><th>Total</th></tr></thead>
+        <tbody id="lines"></tbody>
+      </table>
+      <div class="sum-row sum-total"><span id="totalLabel">Total paid</span><span id="total"></span></div>
+      <dl class="facts" id="facts"></dl>
+      <div class="confirm-actions">
+        <a class="btn btn-link" href="books.html">Continue shopping</a>
+        <a class="btn btn-grey btn-link" href="orders.html">My orders</a>
+      </div>
+    </div>
+  </main>
+  <script src="js/common.js"></script>
+  <script src="js/order-confirmation.js"></script>
+</body>
+</html>

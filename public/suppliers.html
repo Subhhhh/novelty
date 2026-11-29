@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Suppliers - NOVELTY</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar" id="navbar"></header>
+  <main class="container wide">
+    <h2>Suppliers</h2>
+    <div id="message" class="message" style="display:none"></div>
+
+    <div class="card">
+      <h3 id="formTitle">Add a Supplier</h3>
+      <form id="supplierForm" class="form-grid">
+        <div><label for="name">Supplier name</label><input type="text" id="name" maxlength="80" required></div>
+        <div><label for="contact">Contact (email or phone, optional)</label><input type="text" id="contact" maxlength="120" placeholder="e.g. orders@supplier.com"></div>
+        <div class="form-actions">
+          <button type="submit" class="btn" id="saveBtn">Add Supplier</button>
+          <button type="button" class="btn btn-grey" id="cancelBtn" style="display:none">Cancel edit</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card table-card">
+      <table id="suppliersTable">
+        <thead><tr><th>Name</th><th>Contact</th><th>Books</th><th>Restock requests</th><th>Actions</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </main>
+  <script src="js/common.js"></script>
+  <script src="js/suppliers.js"></script>
+</body>
+</html>

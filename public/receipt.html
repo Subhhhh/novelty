@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Receipt - NOVELTY</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar" id="navbar"></header>
+  <main class="container narrow-ish">
+    <p class="no-print"><a id="backLink" href="orders.html">&larr; My orders</a></p>
+    <div id="message" class="message no-print" style="display:none"></div>
+
+    <article class="card receipt" id="receipt" style="display:none">
+      <header class="receipt-head">
+        <div>
+          <h2 class="wordmark receipt-brand">NOVELTY</h2>
+          <p class="muted small" id="rKind">Payment receipt</p>
+        </div>
+        <div class="receipt-no">
+          <span class="label-sm">Receipt no.</span>
+          <strong id="rNo"></strong>
+          <span id="rDate" class="small muted"></span>
+        </div>
+      </header>
+
+      <dl class="facts" id="rFacts"></dl>
+
+      <table class="mini-table">
+        <thead><tr><th>Book</th><th>Qty</th><th>Price</th><th>Total</th></tr></thead>
+        <tbody id="rLines"></tbody>
+      </table>
+      <div class="sum-row sum-total"><span id="rTotalLabel">Total paid</span><span id="rTotal"></span></div>
+      <p class="small muted center receipt-foot" id="rFoot">Thank you for shopping with us. This is a computer-generated receipt.</p>
+    </article>
+
+    <div class="confirm-actions no-print" id="actions" style="display:none">
+      <button type="button" class="btn" id="printBtn">Print / Save as PDF</button>
+      <a class="btn btn-grey btn-link" href="books.html">Continue shopping</a>
+    </div>
+  </main>
+  <script src="js/common.js"></script>
+  <script src="js/receipt.js"></script>
+</body>
+</html>

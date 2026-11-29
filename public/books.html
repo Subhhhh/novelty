@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browse Books - NOVELTY</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar" id="navbar"></header>
+  <main class="container wide">
+    <h2>Browse &amp; Search Books</h2>
+    <div id="message" class="message" style="display:none"></div>
+
+    <form id="searchForm" class="search-bar" autocomplete="off">
+      <input type="search" id="q" maxlength="100" placeholder="Search by title, author, book ID or category">
+      <button type="submit" class="btn">Search</button>
+    </form>
+    <div id="chips" class="chips"></div>
+    <p id="resultInfo" class="muted small"></p>
+
+    <div id="bookGrid" class="book-grid"></div>
+  </main>
+  <script src="js/common.js"></script>
+  <script src="js/books.js"></script>
+</body>
+</html>

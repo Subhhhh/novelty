@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Orders - NOVELTY</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar" id="navbar"></header>
+  <main class="container wide">
+    <h2>All Orders</h2>
+    <div id="message" class="message" style="display:none"></div>
+    <div class="orders-tools">
+      <input type="search" id="orderSearch" placeholder="Search by receipt no., order no. or customer" aria-label="Search orders">
+      <select id="statusFilter" aria-label="Filter by status">
+        <option value="">All statuses</option>
+        <option value="awaiting_payment">Awaiting payment</option>
+        <option value="paid">Completed</option>
+        <option value="cancelled">Cancelled</option>
+        <option value="failed">Payment failed</option>
+        <option value="partially_returned">Partly returned</option>
+        <option value="returned">Returned</option>
+      </select>
+    </div>
+    <div class="card table-card"><table id="ordersTable">
+      <thead><tr><th>Order</th><th>Customer</th><th>Books</th><th>Total</th><th>Payment</th><th>Status</th><th>Receipt</th><th>Actions</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </main>
+  <script src="js/common.js"></script>
+  <script src="js/admin-orders.js"></script>
+</body>
+</html>

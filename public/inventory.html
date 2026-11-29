@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventory - NOVELTY</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar" id="navbar"></header>
+  <main class="container wide">
+    <h2>Inventory</h2>
+    <div id="message" class="message" style="display:none"></div>
+
+    <div class="stat-row" id="stats"></div>
+
+    <h3 class="section-title">Stock levels</h3>
+    <div class="card table-card"><table id="stockTable">
+      <thead><tr><th>ID</th><th>Title</th><th>Supplier</th><th>Stock</th><th>Status</th><th>Restock</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+
+    <h3 class="section-title">Supplier restock requests</h3>
+    <div class="card table-card"><table id="reqTable">
+      <thead><tr><th>#</th><th>Book</th><th>Supplier</th><th>Requested</th><th>Requested on</th><th>Status</th><th>Delivery</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+
+    <h3 class="section-title">Recent stock changes</h3>
+    <div class="card table-card"><table id="logTable">
+      <thead><tr><th>When</th><th>Book</th><th>Change</th><th>Reason</th><th>Receipt</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </main>
+  <script src="js/common.js"></script>
+  <script src="js/inventory.js"></script>
+</body>
+</html>

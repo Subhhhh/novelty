@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - NOVELTY</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar" id="navbar"></header>
+  <main class="container">
+    <p><a href="cart.html">&larr; Back to cart</a></p>
+    <h2>Checkout</h2>
+    <div id="message" class="message" style="display:none"></div>
+
+    <div class="cart-layout" id="checkoutBox" style="display:none">
+      <form id="payForm" class="card" autocomplete="off" novalidate>
+        <h3>Payment method</h3>
+        <div class="pay-methods" id="methods">
+          <label class="pay-option"><input type="radio" name="payment_method" value="Card" checked><span>Card</span></label>
+          <label class="pay-option"><input type="radio" name="payment_method" value="UPI"><span>UPI</span></label>
+          <label class="pay-option"><input type="radio" name="payment_method" value="Pay at counter"><span>Pay at counter</span></label>
+        </div>
+
+        <div id="cardFields" class="pay-fields">
+          <label for="card_number">Card number</label>
+          <input type="text" id="card_number" inputmode="numeric" maxlength="19" placeholder="1234 5678 9012 3456">
+          <div class="two-col">
+            <div><label for="expiry">Expiry (MM/YY)</label><input type="text" id="expiry" maxlength="5" placeholder="MM/YY"></div>
+            <div><label for="cvv">CVV</label><input type="password" id="cvv" inputmode="numeric" maxlength="3" placeholder="123"></div>
+          </div>
+        </div>
+        <div id="upiFields" class="pay-fields" style="display:none">
+          <label for="upi_id">UPI ID</label>
+          <input type="text" id="upi_id" placeholder="name@bank">
+        </div>
+        <p id="counterNote" class="muted small" style="display:none">Your books are reserved and you get a receipt number straight away. Pay at the counter and show that number to the staff. Unpaid orders can be cancelled by the store, and the books go back on sale.</p>
+
+        <button type="submit" class="btn btn-block" id="payBtn">Pay</button>
+      </form>
+
+      <aside class="card cart-summary">
+        <h3>Order summary</h3>
+        <div id="sumItems"></div>
+        <div class="sum-row sum-total"><span>Total</span><span id="sumTotal">₹0.00</span></div>
+      </aside>
+    </div>
+  </main>
+  <script src="js/common.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Books - NOVELTY</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar" id="navbar"></header>
+  <main class="container wide">
+    <h2>Manage Books</h2>
+    <div id="message" class="message" style="display:none"></div>
+
+    <div class="card">
+      <h3 id="formTitle">Add a Book</h3>
+      <form id="bookForm" class="form-grid">
+        <div><label for="book_id">Book ID</label><input type="text" id="book_id" name="book_id" maxlength="20" placeholder="e.g. B016" required></div>
+        <div><label for="title">Title</label><input type="text" id="title" name="title" required></div>
+        <div><label for="author">Author</label><input type="text" id="author" name="author" required></div>
+        <div><label for="publisher">Publisher</label><input type="text" id="publisher" name="publisher" required></div>
+        <div><label for="category">Category</label><select id="category" name="category" required><option value="" disabled selected>Select a category</option></select></div>
+        <div><label for="price">Price (₹)</label><input type="number" id="price" name="price" min="0" step="0.01" required></div>
+        <div><label for="stock_count">Quantity</label><input type="number" id="stock_count" name="stock_count" min="0" step="1" required></div>
+        <div><label for="supplier_id">Supplier</label><select id="supplier_id" name="supplier_id"><option value="">-- none --</option></select></div>
+        <div class="form-wide new-box" id="newCategoryBox" hidden>
+          <label for="new_category">New category name</label>
+          <input type="text" id="new_category" maxlength="60" placeholder="e.g. History">
+        </div>
+        <div class="form-wide new-box" id="newSupplierBox" hidden>
+          <h4>New supplier</h4>
+          <div class="form-grid">
+            <div><label for="new_supplier_name">Supplier name</label><input type="text" id="new_supplier_name" maxlength="80"></div>
+            <div><label for="new_supplier_contact">Contact (email or phone, optional)</label><input type="text" id="new_supplier_contact" maxlength="120"></div>
+            <div class="form-actions"><button type="button" class="btn" id="saveSupplierBtn">Save supplier</button><button type="button" class="btn btn-grey" id="cancelSupplierBtn">Cancel</button></div>
+          </div>
+          <p id="supplierMsg" class="inline-msg" role="status"></p>
+        </div>
+        <div><label for="isbn">ISBN (optional)</label><input type="text" id="isbn" name="isbn" maxlength="17" placeholder="e.g. 9780132350884"></div>
+        <div><label for="rating">Rating (0-5)</label><input type="number" id="rating" name="rating" min="0" max="5" step="0.1" placeholder="e.g. 4.3"></div>
+        <div class="form-wide"><label for="cover_url">Cover image (optional: web link or /covers/filename.jpg)</label><input type="text" id="cover_url" name="cover_url" maxlength="500" placeholder="Leave empty to use the generated cover"></div>
+        <div class="form-wide"><label for="description">Description</label><textarea id="description" name="description" maxlength="2000"></textarea></div>
+        <div class="form-actions">
+          <button type="submit" class="btn" id="saveBtn">Add Book</button>
+          <button type="button" class="btn btn-grey" id="cancelBtn" style="display:none">Cancel edit</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card table-card">
+      <table id="booksTable">
+        <thead>
+          <tr><th>ID</th><th>Title</th><th>Author</th><th>Publisher</th><th>Category</th><th>Price</th><th>Stock</th><th>Supplier</th><th>Actions</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </main>
+  <script src="js/common.js"></script>
+  <script src="js/admin-books.js"></script>
+</body>
+</html>

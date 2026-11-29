@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Return Requests - NOVELTY</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar" id="navbar"></header>
+  <main class="container wide">
+    <h2>Return Requests</h2>
+    <p class="muted">Customers ask to return books here. Approving puts the books back in stock and records the refund; rejecting needs a short reason the customer will see.</p>
+    <div id="message" class="message" style="display:none"></div>
+    <div class="chips" id="tabs" role="tablist" aria-label="Filter return requests"></div>
+    <div id="requests" class="request-list"></div>
+    <p id="empty" class="muted" style="display:none"></p>
+  </main>
+  <script src="js/common.js"></script>
+  <script src="js/returns.js"></script>
+</body>
+</html>

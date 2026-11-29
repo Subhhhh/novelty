@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - NOVELTY</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar" id="navbar"></header>
+  <main class="container wide">
+    <div class="dash-head">
+      <h2 id="welcome">Welcome</h2>
+      <p class="muted" id="today"></p>
+    </div>
+    <div id="message" class="message" style="display:none"></div>
+
+    <section class="stat-row dash-stats" id="stats" aria-label="Today at a glance"></section>
+
+    <section class="dash-grid">
+      <div class="card">
+        <h3>Needs attention</h3>
+        <div id="attention"></div>
+      </div>
+      <div class="card">
+        <h3>Low stock</h3>
+        <div id="lowStock"></div>
+      </div>
+    </section>
+
+    <h3 class="section-title">Go to</h3>
+    <nav class="quick-links" id="links" aria-label="Admin pages"></nav>
+  </main>
+  <script src="js/common.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

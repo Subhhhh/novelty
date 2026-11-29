@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - NOVELTY</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-page">
+  <header class="navbar" id="navbar"></header>
+  <main class="container narrow">
+    <div class="card">
+      <h2>Create Account</h2>
+      <div id="message" class="message" style="display:none"></div>
+      <form id="registerForm">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" required>
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required>
+        <label for="phone">Phone number</label>
+        <input type="tel" id="phone" name="phone" maxlength="10" placeholder="10 digits" required>
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" minlength="6" placeholder="At least 6 characters" required>
+        <button type="submit" class="btn btn-block">Register</button>
+      </form>
+      <p class="muted center">Already registered? <a href="login.html">Login</a></p>
+    </div>
+  </main>
+  <script src="js/common.js"></script>
+  <script src="js/register.js"></script>
+</body>
+</html>
