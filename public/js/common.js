@@ -234,7 +234,7 @@ const EYE_OPEN = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" st
 const EYE_OFF = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.9 17.9A10.1 10.1 0 0 1 12 19c-6.4 0-10-7-10-7a18 18 0 0 1 4.1-5.1M9.9 5.2A9.7 9.7 0 0 1 12 5c6.4 0 10 7 10 7a18 18 0 0 1-2.2 3.2"/><path d="M14.1 14.1a3 3 0 1 1-4.2-4.2"/><line x1="2" y1="2" x2="22" y2="22"/></svg>';
 
 function addPasswordToggles() {
-  document.querySelectorAll('input[type="password"][data-eye]').forEach((input) => {
+  document.querySelectorAll('input[type="password"]:not([inputmode="numeric"])').forEach((input) => {
     if (input.parentElement.classList.contains('password-wrap')) return;
     const wrap = el('div', 'password-wrap');
     input.parentNode.insertBefore(wrap, input);
