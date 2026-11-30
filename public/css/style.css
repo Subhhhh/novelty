@@ -499,3 +499,14 @@ td.muted-cell { color: var(--slate); font-size: 0.8125rem; }
   .dash-grid { grid-template-columns: 1fr; }
   .nav-right { flex-wrap: wrap; }
 }
+
+.password-wrap { position: relative; }
+.password-wrap input { padding-right: 2.9rem; }
+.eye-btn {
+  position: absolute; top: 50%; right: 0.4rem; transform: translateY(-50%);
+  width: 2.2rem; height: 2.2rem; padding: 0; margin: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: transparent; border: 0; border-radius: var(--r-base); color: var(--slate); cursor: pointer;
+}
+.eye-btn:hover { color: var(--navy); background: rgba(38, 53, 74, 0.06); }
+.eye-btn:focus-visible { outline: 2px solid rgba(111, 143, 138, 0.6); }
