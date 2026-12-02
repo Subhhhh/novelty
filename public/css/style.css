@@ -168,7 +168,7 @@ body.auth-page::before {
     pointer-events: none;
 }
 
-body.auth-page::after {
+/*body.auth-page::after {
     content: "";
     position: fixed;
     left: 0;
@@ -178,7 +178,7 @@ body.auth-page::after {
     background: var(--line-strong);
     z-index: 0;
     pointer-events: none;
-}
+}*/
 
 
 @media (max-width: 600px) {
@@ -663,3 +663,152 @@ td.muted-cell { color: var(--slate); font-size: 0.8125rem; }
 }
 .eye-btn:hover { color: var(--navy); background: rgba(38, 53, 74, 0.06); }
 .eye-btn:focus-visible { outline: 2px solid rgba(111, 143, 138, 0.6); }
+
+/* theme switch (pill with a sliding circle), left of the NOVELTY logo */
+.theme-toggle {
+  position: absolute; left: 1.25rem; top: 50%; transform: translateY(-50%); z-index: 11;
+  width: 3rem; height: 1.5rem; padding: 0; margin: 0;
+  border-radius: 9999px; border: 1px solid rgba(255,255,255,.5);
+  background: rgba(255,255,255,.22); cursor: pointer;
+  transition: background-color .22s ease, border-color .22s ease;
+}
+.theme-toggle:focus-visible { outline: 2px solid rgba(255,255,255,.85); outline-offset: 2px; }
+.theme-knob {
+  position: absolute; top: 50%; left: 0.2rem; transform: translateY(-50%);
+  width: 1.05rem; height: 1.05rem; border-radius: 50%;
+  background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.35); pointer-events: none;
+  transition: left .22s ease;
+}
+/* sun and moon sit in the empty half of the pill */
+.theme-ico {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 0.85rem; height: 0.85rem; color: #fff; pointer-events: none;
+}
+.theme-ico.icon-sun { right: 0.4rem; }
+.theme-ico.icon-moon { left: 0.4rem; display: none; }
+html[data-theme="dark"] .theme-ico.icon-sun { display: none; }
+html[data-theme="dark"] .theme-ico.icon-moon { display: block; }
+html[data-theme="dark"] .theme-toggle { background: #6F9A93; border-color: #6F9A93; }
+html[data-theme="dark"] .theme-knob { left: calc(100% - 1.25rem); }
+.navbar:has(> .theme-toggle) { padding-left: 5.25rem; }
+@media (max-width: 767px) {
+  .navbar:has(> .theme-toggle) { padding-left: 4.4rem; }
+  .theme-toggle { left: 0.75rem; top: 1.275rem; transform: none; }
+}
+
+/* login / register have no navbar, so the switch floats in the top-left corner */
+body.auth-page > .theme-toggle {
+  position: fixed; top: 1rem; left: 1rem; transform: none; z-index: 20;
+  background: rgba(38,53,74,.32); border-color: rgba(38,53,74,.2);
+}
+html[data-theme="dark"] body.auth-page > .theme-toggle { background: #6F9A93; border-color: #6F9A93; }
+body.auth-page > .theme-toggle .theme-ico { color: #26354A; }
+html[data-theme="dark"] body.auth-page > .theme-toggle .theme-ico { color: #fff; }
+body.auth-page > .theme-toggle:focus-visible { outline-color: var(--sage); }
+
+@media (prefers-reduced-motion: reduce) { .theme-toggle, .theme-knob { transition: none; } }
+
+/* circular reveal when the theme changes (see the click handler in common.js) */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+:root { --surface: #FFFFFF; }
+
+/* the dark palette is screen-only, so printing always stays light */
+@media screen {
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --navy: #E4E9F0;          /* main text */
+    --navy-dark: #F5F7FA;     /* headings */
+    --slate: #A9B4C3;         /* secondary text */
+    --sage: #6F9A93;
+    --sage-dark: #8FC0B8;     /* links, small accents */
+    --terracotta: #D9795A;
+    --green-text: #6FD3A6;
+    --cream: #0F151F;         /* page background and quiet panels */
+    --cream-row: #141B27;
+    --surface: #1A2230;       /* cards, inputs, menus */
+    --line: rgba(255,255,255,.09);
+    --line-strong: rgba(255,255,255,.18);
+    --shadow-1: 0 2px 4px rgba(0,0,0,.25), 0 8px 16px rgba(0,0,0,.25);
+    --shadow-2: 0 4px 8px rgba(0,0,0,.3), 0 16px 28px rgba(0,0,0,.35);
+  }
+
+  /* surfaces that used a hard white background */
+  html[data-theme="dark"] .card,
+  html[data-theme="dark"] .tile,
+  html[data-theme="dark"] .book-card,
+  html[data-theme="dark"] .modal-panel,
+  html[data-theme="dark"] .confirm-panel,
+  html[data-theme="dark"] .profile-menu,
+  html[data-theme="dark"] .cart-item,
+  html[data-theme="dark"] .stat-card,
+  html[data-theme="dark"] .quick-link,
+  html[data-theme="dark"] .qty,
+  html[data-theme="dark"] .chip:not(.active),
+  html[data-theme="dark"] .pay-option:not(.active) span,
+  html[data-theme="dark"] input,
+  html[data-theme="dark"] select,
+  html[data-theme="dark"] textarea { background: var(--surface); }
+  html[data-theme="dark"] input:disabled { background: var(--cream); }
+  html[data-theme="dark"] .profile-menu { box-shadow: 0 8px 24px rgba(0,0,0,.5); }
+  html[data-theme="dark"] .modal-panel,
+  html[data-theme="dark"] .confirm-panel { box-shadow: 0 20px 48px rgba(0,0,0,.55); }
+  html[data-theme="dark"] .modal-overlay { background: rgba(0,0,0,.62); }
+
+  /* things that used navy as a BACKGROUND */
+  html[data-theme="dark"] .navbar { background: #0B1018; }
+  html[data-theme="dark"] .btn:not(.btn-small):not(.btn-danger):not(.btn-grey):not(.btn-blue):not(.btn-waiting):not(:disabled) {
+    background: #3F6E67; border-color: var(--sage); color: #fff;
+  }
+  html[data-theme="dark"] .btn:not(.btn-small):not(.btn-danger):not(.btn-grey):not(.btn-blue):not(.btn-waiting):not(:disabled):hover {
+    background: #4D827A; box-shadow: 0 2px 8px rgba(0,0,0,.4);
+  }
+  html[data-theme="dark"] .btn-link.btn-small-link:not(.btn-grey),
+  html[data-theme="dark"] .btn-link.btn-small-link:not(.btn-grey):hover { color: #fff; }
+  html[data-theme="dark"] .btn-grey,
+  html[data-theme="dark"] .btn-blue { background: rgba(111,154,147,.16); }
+  html[data-theme="dark"] .btn-grey:hover,
+  html[data-theme="dark"] .btn-blue:hover { background: rgba(111,154,147,.28); }
+  html[data-theme="dark"] .btn-waiting,
+  html[data-theme="dark"] .btn-waiting:disabled { background: #252E3D; color: #8794A7; border-color: #323D4F; }
+  html[data-theme="dark"] body.auth-page::before {
+    background: radial-gradient(circle at 35% 25%, #22304A 0%, #121A29 58%, #1B2740 100%);
+  }
+
+  /* hard-coded colours */
+  html[data-theme="dark"] .message.error,
+  html[data-theme="dark"] .inline-msg.bad,
+  html[data-theme="dark"] .pill-wait,
+  html[data-theme="dark"] .order-note,
+  html[data-theme="dark"] .return-note.return-rejected strong { color: #F2A98F; }
+  html[data-theme="dark"] .pill-pending { border-color: rgba(255,255,255,.22); }
+  html[data-theme="dark"] .pill-cancel { background: rgba(169,180,195,.15); }
+  html[data-theme="dark"] .eye-btn:hover { background: rgba(255,255,255,.08); }
+  html[data-theme="dark"] input::placeholder { color: #7D8999; }
+  html[data-theme="dark"] .modal-rating .stars {
+    background: linear-gradient(90deg, var(--gilt) var(--pct), rgba(255,255,255,.25) var(--pct));
+    -webkit-background-clip: text; background-clip: text;
+  }
+  html[data-theme="dark"] .modal-close:hover { background: rgba(255,255,255,.08); }
+}
+
+@media print { .theme-toggle { display: none !important; } }
+
+@media screen {
+  html[data-theme="dark"] .card:has(.receipt-head),
+  html[data-theme="dark"] .receipt-light {
+    color-scheme: light;
+    color: #26354A;
+    --navy: #26354A; --navy-dark: #1A2433; --slate: #4A5568;
+    --sage: #6F8F8A; --sage-dark: #3D5B57; --terracotta: #C46A4A; --green-text: #1D5E44;
+    --cream: #F5F1E8; --cream-row: #FDFCF9; --surface: #FFFFFF;
+    --line: rgba(38, 53, 74, 0.08); --line-strong: rgba(38, 53, 74, 0.15);
+    --shadow-1: 0 2px 4px rgba(38, 53, 74, 0.03), 0 8px 16px rgba(38, 53, 74, 0.04);
+  }
+  html[data-theme="dark"] .card:has(.receipt-head) .pill-wait,
+  html[data-theme="dark"] .card:has(.receipt-head) .order-note,
+  html[data-theme="dark"] .receipt-light .pill-wait,
+  html[data-theme="dark"] .receipt-light .order-note { color: #9c4a2e; }
+  html[data-theme="dark"] .card:has(.receipt-head) .pill-pending,
+  html[data-theme="dark"] .receipt-light .pill-pending { border-color: rgba(38, 53, 74, 0.2); }
+}

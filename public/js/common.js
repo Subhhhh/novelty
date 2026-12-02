@@ -260,3 +260,68 @@ function addPasswordToggles() {
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addPasswordToggles);
 else addPasswordToggles();
+
+(function () {
+  var KEY = 'novelty-theme';
+  var root = document.documentElement;
+  // the receipt always stays light (add data-theme-lock to <body> on any other page you want locked)
+  var LOCKED = document.body.hasAttribute('data-theme-lock');
+  if (LOCKED) { root.setAttribute('data-theme', 'light'); return; }
+
+  function read() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function write(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+
+  var SUN = '<svg class="theme-ico icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
+  var MOON = '<svg class="theme-ico icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'theme-toggle';
+  btn.setAttribute('role', 'switch');
+  btn.innerHTML = SUN + MOON + '<span class="theme-knob"></span>';
+
+  function apply(theme) {
+    root.setAttribute('data-theme', theme);
+    var dark = theme === 'dark';
+    btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    btn.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+    btn.setAttribute('aria-checked', dark ? 'true' : 'false');
+  }
+
+    // switch themes with a quick circular reveal that grows out of the button
+  btn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    write(next);
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!document.startViewTransition || calm) { apply(next); return; }
+    var r = btn.getBoundingClientRect();
+    var x = r.left + r.width / 2, y = r.top + r.height / 2;
+    var radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+    var vt = document.startViewTransition(function () { apply(next); });
+    vt.ready.then(function () {
+      root.animate(
+        { clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + radius + 'px at ' + x + 'px ' + y + 'px)'] },
+        { duration: 5, easing: 'ease-in', pseudoElement: '::view-transition-new(root)' }
+      );
+    }).catch(function () {});
+  });
+
+  // keep other open tabs in sync
+  window.addEventListener('storage', function (e) {
+    if (e.key === KEY) apply(e.newValue === 'dark' ? 'dark' : 'light');
+  });
+
+  // the navbar is filled in by this script, so (re)attach the button whenever it changes
+  function mount() {
+    var host = document.body.classList.contains('auth-page')
+      ? document.body
+      : (document.getElementById('navbar') || document.querySelector('.navbar'));
+    var extra = document.querySelectorAll('.theme-toggle');
+    for (var i = 0; i < extra.length; i++) if (extra[i] !== btn) extra[i].parentNode.removeChild(extra[i]);
+    if (host && btn.parentNode !== host) host.insertBefore(btn, host.firstChild);
+  }
+
+  apply(read() === 'dark' ? 'dark' : 'light');
+  mount();
+  var nav = document.getElementById('navbar');
+  if (nav && window.MutationObserver) new MutationObserver(mount).observe(nav, { childList: true });
+})();
