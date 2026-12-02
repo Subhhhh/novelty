@@ -4,12 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Login - NOVELTY</title>
+  <link rel="preload" href="fonts/playfair-display-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/plus-jakarta-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/plus-jakarta-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/plus-jakarta-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="auth-page">
   <header class="navbar" id="navbar"></header>
-  <main class="container narrow">
-    <div class="card">
+  <main class="auth-layout">
+    <section class="auth-intro">
+      <p class="auth-kicker">START YOUR NEXT CHAPTER WITH NOVELTY</p>
+      <h1>Find a change that stays with you.</h1>
+      <p>Explore books across genres, discover new authors, and find your next favourite read.</p>
+    </section>
+    <div class="card auth-card">
       <h2>Login</h2>
       <div id="message" class="message" style="display:none"></div>
       <form id="loginForm">
